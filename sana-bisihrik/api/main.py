@@ -71,10 +71,24 @@ async def find_tonic(contour: Any) -> dict:
 async def classify(clean: Any, contour: Any) -> dict:
     """05 استخراج الميزات بـ MERT → المقام + الاحتمالات"""
     await asyncio.sleep(STUB_DELAY)
+    # خط زمني تجريبي: احتمالات لكل مقطع 5 ثواني + الفترات بعد التنعيم
+    chunks = [
+        {"start": i * 5.0, "end": i * 5.0 + 5,
+         "probabilities": {m: (0.8 if m == top else 0.05) for m in ("kurd", "hijaz", "nahawand", "ajam", "bayati")}}
+        for i, top in enumerate(["kurd"] * 4 + ["hijaz"] * 3 + ["kurd"] * 3 + ["nahawand"] * 2)
+    ]
+    segments = [
+        {"start": a, "end": b, "maqam": m, "confidence": 0.8,
+         "probabilities": {k: (0.8 if k == m else 0.05) for k in ("kurd", "hijaz", "nahawand", "ajam", "bayati")}}
+        for a, b, m in [(0, 20, "kurd"), (20, 35, "hijaz"), (35, 50, "kurd"), (50, 60, "nahawand")]
+    ]
     return {
         "maqam": "kurd",
         "confidence": 0.91,
         "probabilities": {"kurd": 0.91, "nahawand": 0.07, "ajam": 0.02},
+        "duration": 60.0,
+        "chunks": chunks,
+        "segments": segments,
     }
 
 

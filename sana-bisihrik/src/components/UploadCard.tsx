@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import type { AnalysisStatus } from "@/lib/types";
 import { PIPELINE, STAGE_INDEX, type PipelineStageId } from "@/lib/pipeline";
 import { useRecorder } from "@/hooks/useRecorder";
@@ -16,6 +16,8 @@ interface Props {
   error: string | null;
   onAudio: (blob: Blob, name: string) => void;
   onReset: () => void;
+  /** مشغّل الصوت مشترك ويه الخط الزمني للمقامات (التنقل + مؤشر التشغيل) */
+  playerRef?: RefObject<HTMLAudioElement | null>;
 }
 
 function formatDuration(totalSeconds: number) {
@@ -24,7 +26,16 @@ function formatDuration(totalSeconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} دقيقة`;
 }
 
-export default function UploadCard({ status, stage, fileName, audio, error, onAudio, onReset }: Props) {
+export default function UploadCard({
+  status,
+  stage,
+  fileName,
+  audio,
+  error,
+  onAudio,
+  onReset,
+  playerRef: sharedPlayerRef,
+}: Props) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -33,7 +44,8 @@ export default function UploadCard({ status, stage, fileName, audio, error, onAu
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const playerRef = useRef<HTMLAudioElement>(null);
+  const ownPlayerRef = useRef<HTMLAudioElement>(null);
+  const playerRef = sharedPlayerRef ?? ownPlayerRef;
   const seekRef = useRef<HTMLInputElement>(null);
   const recorder = useRecorder(onAudio);
 

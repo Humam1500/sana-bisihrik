@@ -1,0 +1,370 @@
+/* الخط الزمني للمقامات: صف لكل مقام، والموضع يحدد المقام (مو اللون)،
+   فلون واحد يكفي: الذهبي. شدّته = احتمال المودل. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+}
+
+.summary {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.chart {
+  --row: 34px;
+  --row-gap: 6px;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+}
+
+/* ===== الأسماء ===== */
+.labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+}
+
+.label {
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.labelName {
+  font-weight: 600;
+}
+
+.labelTime {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.labelMain .labelName {
+  color: var(--accent);
+}
+
+.labelIdle {
+  color: var(--dim);
+}
+.labelIdle .labelName {
+  font-weight: 400;
+}
+
+/* ===== المسارات ===== */
+.tracks {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  height: var(--row);
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.cell {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.bar {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface-2);
+  transition: transform 0.2s ease, background 0.2s ease;
+  animation: grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: right center;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.bar:hover {
+  background: var(--accent-hover);
+}
+
+/* ثقة منخفضة: إطار منقّط بدل التعبئة — ما نعتمد على اللون وحده */
+.barLow {
+  background: transparent;
+  border: 1.5px dashed var(--accent);
+}
+.barLow:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.barNow {
+  background: var(--accent-hover);
+  box-shadow:
+    0 0 0 2px var(--surface-2),
+    0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* الفترة غير الأكيدة تبقى منقّطة حتى وهي تشتغل */
+.barLow.barNow {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-inline-start: -1px;
+  border-radius: 1px;
+  background: var(--text);
+  pointer-events: none;
+}
+
+/* ===== التلميح ===== */
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  transform: translateX(50%);
+  z-index: 2;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--node);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tooltip strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.tipTime {
+  color: var(--muted);
+  direction: ltr;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipRows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.tipRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text);
+}
+
+/* ===== المحور ===== */
+.axis {
+  grid-column: 2;
+  position: relative;
+  height: 18px;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(50%);
+  font-size: 12px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.tick::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  inset-inline-start: 50%;
+  width: 1px;
+  height: 4px;
+  background: var(--border-strong);
+}
+
+/* ===== المفتاح ===== */
+.note {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.keyCell,
+.keyBar {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.keyCell {
+  opacity: 0.35;
+}
+
+.keyBar {
+  height: 8px;
+  margin-inline-start: 12px;
+}
+
+.hint {
+  margin-inline-start: auto;
+  color: var(--dim);
+}
+
+/* ===== القائمة ===== */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.itemNow {
+  background: var(--node);
+}
+
+.itemTime {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.itemTime bdi {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.itemMaqam {
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.itemNow .itemMaqam {
+  color: var(--accent);
+}
+
+.itemConf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lowTag {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transform: scaleX(-1); /* السهم يأشّر باتجاه سير الزمن (يسار) */
+}
+
+.play:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 16px;
+  }
+  .chart {
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .labelTime {
+    display: none;
+  }
+  .item {
+    grid-template-columns: 1fr auto 36px;
+  }
+  .itemTime {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

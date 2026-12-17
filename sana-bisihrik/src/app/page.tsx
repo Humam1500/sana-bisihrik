@@ -6,7 +6,6 @@ import UploadCard from "@/components/UploadCard";
 import MaqamCircle from "@/components/MaqamCircle";
 import ResultPanel from "@/components/ResultPanel";
 import { analyzeAudio, isMockMode } from "@/lib/api";
-import { MAQAMAT } from "@/lib/maqamat";
 import type { PipelineStageId } from "@/lib/pipeline";
 import type { AnalysisResult, AnalysisStatus } from "@/lib/types";
 import styles from "./page.module.css";
@@ -20,6 +19,8 @@ export default function Home() {
   const [stage, setStage] = useState<PipelineStageId | null>(null);
   const [stageDetails, setStageDetails] = useState<Partial<Record<PipelineStageId, string>>>({});
   const abortRef = useRef<AbortController | null>(null);
+  // مشغّل واحد مشترك بين بطاقة الرفع والخط الزمني للمقامات
+  const playerRef = useRef<HTMLAudioElement>(null);
 
   const handleAudio = useCallback(async (blob: Blob, name: string) => {
     abortRef.current?.abort();
@@ -91,6 +92,7 @@ export default function Home() {
                 error={error}
                 onAudio={handleAudio}
                 onReset={reset}
+                playerRef={playerRef}
               />
 
               {isMockMode && (
@@ -112,25 +114,7 @@ export default function Home() {
             </div>
           </section>
 
-          {status === "done" && result && <ResultPanel result={result} />}
-
-          <section id="about" className={styles.about} aria-labelledby="about-title">
-            <h2 id="about-title" className={styles.aboutTitle}>
-              لماذا «صنع بسحرك»؟
-            </h2>
-            <ul className={styles.letters}>
-              {MAQAMAT.map((m) => (
-                <li key={m.id} className={`${styles.letterItem} ${m.active ? styles.letterActive : ""}`}>
-                  <span className={styles.letterGlyph}>{m.letter}</span>
-                  <span>{m.name}</span>
-                </li>
-              ))}
-            </ul>
-            <p className={styles.aboutText}>
-              يستخرج النظام النغمات من التسجيل، ويحدد القرار من نهاية اللحن، ثم يصنّف المقام بمودل
-              تعلّم عميق، ويبني السلّم من المقام والقرار.
-            </p>
-          </section>
+          {status === "done" && result && <ResultPanel result={result} playerRef={playerRef} />}
         </main>
       </div>
     </div>

@@ -130,6 +130,60 @@ export function buildScale(tonicNote: string, semitones: number[]): ScaleNote[] 
   });
 }
 
+/** يقرأ العلامة من اسم مثل "E½♭" → -0.5 */
+function parseAccidental(western: string): number {
+  const s = western.slice(1);
+  if (s.includes("½♭")) return -0.5;
+  if (s.includes("½♯")) return 0.5;
+  if (s.includes("𝄪")) return 2;
+  if (s.includes("𝄫")) return -2;
+  if (s.includes("♯") || s.includes("#")) return 1;
+  if (s.includes("♭") || s.includes("b")) return -1;
+  return 0;
+}
+
+export interface StaffNote {
+  /** موقع النغمة على المدرج بأنصاف المسافات: 0 = الخط السفلي (مي4 بمفتاح صول) */
+  position: number;
+  /** العلامة: -0.5 = نصف بيمول، 1 = دييز… */
+  accidental: number;
+}
+
+export interface StaffLayout {
+  notes: StaffNote[];
+  /** تحويل الأوكتاف المكتوب على المفتاح: 0، 8 (أوكتاف تحت)، 15، أو -8 (أوكتاف فوق) */
+  octaveMark: 0 | 8 | 15 | -8;
+}
+
+/**
+ * يحسب مواقع درجات السلّم على مدرج مفتاح صول.
+ * إذا السلّم واطي هوايه (صوت رجالي مثلاً) نكتبه أوكتاف أعلى ونأشر المفتاح بـ 8،
+ * مثل نوتة الگيتار.
+ */
+export function layoutStaff(tonicNote: string, scale: ScaleNote[]): StaffLayout {
+  const t = parseNote(tonicNote);
+  const E4 = 4 * 7 + 2;
+  let diatonic = (t.octave ?? 4) * 7 + t.letterIndex;
+  let prevLetter = t.letterIndex;
+
+  const raw = scale.map((n, k) => {
+    const li = LETTERS.indexOf(n.western[0] as (typeof LETTERS)[number]);
+    if (k > 0) diatonic += li >= 0 ? (li - prevLetter + 7) % 7 || 7 : 1;
+    if (li >= 0) prevLetter = li;
+    return { position: diatonic - E4, accidental: parseAccidental(n.western) };
+  });
+
+  // نوسّط السلّم على المدرج (الخط الوسطي = 4)
+  const mean = raw.reduce((s, n) => s + n.position, 0) / Math.max(raw.length, 1);
+  const shiftOctaves = Math.max(-1, Math.min(2, Math.round((4 - mean) / 7)));
+  const octaveMark = (shiftOctaves === 0 ? 0 : shiftOctaves === 1 ? 8 : shiftOctaves === 2 ? 15 : -8) as StaffLayout["octaveMark"];
+
+  return {
+    notes: raw.map((n) => ({ ...n, position: n.position + shiftOctaves * 7 })),
+    octaveMark,
+  };
+}
+
 /** البعد بالتون: 1 → ½ ، 1.5 → ¾ ، 2 → 1 ، 3 → 1½ */
 export function formatStep(step: number): string {
   const quarters = Math.round(step * 2); // عدد أرباع التون

@@ -1,19 +1,28 @@
 import type { AnalysisResult, MaqamId } from "@/lib/types";
 import { ACTIVE_MAQAMAT, MAQAM_BY_ID } from "@/lib/maqamat";
-import { buildScale, describeTonic, formatStep } from "@/lib/scale";
+import { buildScale, describeTonic } from "@/lib/scale";
+import type { RefObject } from "react";
+import MaqamTimeline from "./MaqamTimeline";
+import ScaleStaff from "./ScaleStaff";
 import styles from "./ResultPanel.module.css";
 
 interface Props {
   result: AnalysisResult;
+  /** مشغّل الصوت، حتى الخط الزمني يتنقّل ويعرض مكان التشغيل */
+  playerRef?: RefObject<HTMLAudioElement | null>;
 }
 
 const percent = (v: number) => `${Math.round(v * 100)}٪`;
 
-export default function ResultPanel({ result }: Props) {
+export default function ResultPanel({ result, playerRef }: Props) {
   const maqam = MAQAM_BY_ID[result.maqam];
   const tonic = describeTonic(result.tonic.note);
   const scale =
     result.scale ?? (maqam.semitones ? buildScale(result.tonic.note, maqam.semitones) : []);
+
+  // مدة الخط الزمني: من السيرفر، وإلا من نهاية آخر فترة
+  const timelineDuration =
+    result.duration ?? Math.max(0, ...(result.segments ?? []).map((s) => s.end));
 
   const probs = ACTIVE_MAQAMAT.map((m) => ({
     id: m.id as MaqamId,
@@ -48,31 +57,23 @@ export default function ResultPanel({ result }: Props) {
         </div>
       </div>
 
+      {timelineDuration > 0 && result.segments && result.segments.length > 0 && (
+        <div className={styles.block}>
+          <h3 className={styles.blockTitle}>المقامات عبر التسجيل</h3>
+          <MaqamTimeline
+            segments={result.segments}
+            chunks={result.chunks ?? []}
+            duration={timelineDuration}
+            mainMaqam={result.maqam}
+            playerRef={playerRef}
+          />
+        </div>
+      )}
+
       {scale.length > 0 && (
         <div className={styles.block}>
           <h3 className={styles.blockTitle}>السلّم</h3>
-          <ol className={styles.scale}>
-            {scale.map((n, i) => (
-              <li key={i} className={styles.scaleItem}>
-                {n.step !== null && (
-                  <span
-                    className={`${styles.step} ${n.step === 1 ? styles.stepHalf : ""}`}
-                    aria-label={`بُعد ${formatStep(n.step)}`}
-                  >
-                    {formatStep(n.step)}
-                  </span>
-                )}
-                <span
-                  className={`${styles.note} ${i === 0 || i === scale.length - 1 ? styles.noteTonic : ""}`}
-                >
-                  <span className={styles.noteAr}>{n.arabic}</span>
-                  <span className={styles.noteWest}>
-                    {n.solfege} · {n.western}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <ScaleStaff scale={scale} tonicNote={result.tonic.note} maqamName={maqam.name} />
         </div>
       )}
 

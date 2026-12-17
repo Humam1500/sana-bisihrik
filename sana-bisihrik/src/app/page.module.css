@@ -68,64 +68,6 @@
   justify-content: center;
 }
 
-.about {
-  border-top: 1px solid var(--border);
-  padding-top: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.aboutTitle {
-  margin: 0;
-  font-family: var(--font-display), sans-serif;
-  font-size: 28px;
-  font-weight: 600;
-}
-
-.letters {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 12px;
-}
-
-.letterItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 16px 8px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  color: var(--dim);
-  font-size: 15px;
-}
-
-.letterActive {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.letterGlyph {
-  font-family: var(--font-display), sans-serif;
-  font-size: 32px;
-}
-
-.letterActive .letterGlyph {
-  color: var(--accent);
-}
-
-.aboutText {
-  margin: 0;
-  max-width: 720px;
-  font-size: 16px;
-  line-height: 1.9;
-  color: var(--muted);
-}
-
 @media (max-width: 640px) {
   .container {
     padding: 20px 20px 56px;

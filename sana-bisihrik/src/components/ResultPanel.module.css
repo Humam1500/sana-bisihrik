@@ -61,61 +61,6 @@
   color: var(--muted);
 }
 
-.scale {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.scaleItem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.note {
-  min-width: 104px;
-  padding: 14px 12px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.noteTonic {
-  border-color: var(--accent);
-}
-
-.noteAr {
-  font-family: var(--font-display), sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.noteWest {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.step {
-  font-size: 13px;
-  font-weight: 600;
-  min-width: 22px;
-  text-align: center;
-  color: var(--muted);
-}
-
-.stepHalf {
-  color: var(--accent);
-}
-
 .probs {
   list-style: none;
   margin: 0;

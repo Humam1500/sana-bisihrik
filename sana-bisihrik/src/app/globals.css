@@ -64,6 +64,59 @@ button {
   border: 0;
 }
 
+/* ===== الانتقال بين الصفحات =====
+   الصفحة الجديدة تنكشف بدائرة تتوسع من مكان الضغطة،
+   والقديمة تتراجع وتخفت. */
+html[data-vt="reveal"]::view-transition-old(root) {
+  animation: vt-recede 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+html[data-vt="reveal"]::view-transition-new(root) {
+  animation: vt-reveal 0.85s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+/* المستخدم طافي الأنميشن: تلاشي فقط بدون حركة */
+html[data-vt="fade"]::view-transition-old(root) {
+  animation: vt-fade-out 0.25s ease both;
+}
+
+html[data-vt="fade"]::view-transition-new(root) {
+  animation: vt-fade-in 0.25s ease both;
+}
+
+::view-transition-group(site-header) {
+  animation-duration: 0.5s;
+}
+
+@keyframes vt-recede {
+  to {
+    opacity: 0.15;
+    transform: scale(0.96);
+    filter: blur(4px);
+  }
+}
+
+@keyframes vt-reveal {
+  from {
+    clip-path: circle(24px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

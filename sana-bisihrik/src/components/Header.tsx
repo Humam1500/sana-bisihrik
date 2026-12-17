@@ -1,9 +1,14 @@
+import { TransitionLink } from "./PageTransition";
 import styles from "./Header.module.css";
 
-export default function Header() {
+interface Props {
+  current?: "home" | "about";
+}
+
+export default function Header({ current = "home" }: Props) {
   return (
     <header className={styles.header}>
-      <a href="#" className={styles.brand} aria-label="صنع بسحرك — الصفحة الرئيسية">
+      <TransitionLink href="/" className={styles.brand} aria-label="صنع بسحرك — الصفحة الرئيسية">
         <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeWidth="1.5" />
           <circle
@@ -18,14 +23,22 @@ export default function Header() {
           <circle cx="20" cy="20" r="3" fill="currentColor" />
         </svg>
         <span className={styles.name}>صنع بسحرك</span>
-      </a>
+      </TransitionLink>
       <nav aria-label="القائمة الرئيسية" className={styles.nav}>
-        <a href="#analyze" className={styles.link}>
+        <TransitionLink
+          href="/#analyze"
+          className={`${styles.link} ${current === "home" ? styles.active : ""}`}
+          aria-current={current === "home" ? "page" : undefined}
+        >
           تحليل تسجيل
-        </a>
-        <a href="#about" className={`${styles.link} ${styles.muted}`}>
+        </TransitionLink>
+        <TransitionLink
+          href="/about"
+          className={`${styles.link} ${current === "about" ? styles.active : ""}`}
+          aria-current={current === "about" ? "page" : undefined}
+        >
           عن المشروع
-        </a>
+        </TransitionLink>
       </nav>
     </header>
   );
