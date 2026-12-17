@@ -1,0 +1,273 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.svg {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  overflow: visible;
+}
+
+.centerTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 84px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.centerSub {
+  font-family: var(--font-body), sans-serif;
+  font-size: 22px;
+  fill: var(--muted);
+}
+
+.letter {
+  font-family: var(--font-display), sans-serif;
+  font-size: 34px;
+}
+
+.label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 18px;
+}
+
+/* غير مفعّل */
+.nodeInactive .nodeCircle {
+  fill: var(--surface);
+  stroke: var(--border);
+}
+.nodeInactive .letter,
+.nodeInactive .label {
+  fill: var(--dim);
+}
+
+/* مفعّل */
+.nodeActive .nodeCircle {
+  fill: var(--node);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.nodeActive .letter {
+  fill: var(--accent);
+}
+.nodeActive .label {
+  fill: var(--text);
+}
+
+/* النتيجة */
+.nodeSelected .nodeCircle {
+  fill: var(--accent);
+}
+.nodeSelected .letter {
+  fill: var(--bg);
+  font-weight: 700;
+}
+.nodeSelected .label {
+  fill: var(--accent);
+  font-weight: 600;
+}
+
+.nodeSecondary .nodeCircle {
+  fill: var(--surface);
+  stroke: var(--secondary-accent);
+  stroke-width: 2;
+}
+.nodeSecondary .letter,
+.nodeSecondary .label {
+  fill: var(--secondary-accent);
+  font-weight: 600;
+}
+
+.nodeCircle,
+.letter,
+.label {
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.spin {
+  transform-origin: 300px 300px;
+  animation: spin 6s linear infinite;
+  stroke: var(--accent);
+  opacity: 0.6;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ===== مراحل التحليل ===== */
+.stageArc {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke 0.4s ease, opacity 0.4s ease;
+}
+.stageArc.stagePending {
+  stroke: #3a4466;
+}
+.stageArc.stageDone {
+  stroke: var(--accent);
+}
+.stageArc.stageActive {
+  stroke: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.stageArc.stageFailed {
+  stroke: var(--danger);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.stageCenter {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.stageNum,
+.stageNumFailed {
+  font-family: var(--font-body), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+.stageNumFailed {
+  fill: var(--danger);
+}
+
+.stageTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 580px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.stepNum {
+  flex: none;
+  min-width: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dim);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stepTitle {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.stepOutput {
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.step.stagePending {
+  opacity: 0.55;
+}
+.step.stageDone .stepNum {
+  color: var(--accent);
+}
+.step.stageDone .stepTitle {
+  color: var(--text);
+}
+.step.stageActive {
+  border-color: var(--accent);
+}
+.step.stageActive .stepNum,
+.step.stageActive .stepTitle {
+  color: var(--accent);
+}
+.step.stageActive .stepOutput {
+  color: var(--muted);
+}
+.step.stageFailed {
+  border-color: var(--danger);
+}
+.step.stageFailed .stepNum,
+.step.stageFailed .stepTitle {
+  color: var(--danger);
+}
+
+@media (max-width: 520px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageArc.stageActive,
+  .stageCenter {
+    animation: none;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+}
+
+.dotActive {
+  border-color: var(--accent);
+}

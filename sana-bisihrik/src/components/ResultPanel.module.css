@@ -1,0 +1,159 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+  animation: rise 0.5s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  flex: 1 1 220px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cardLabel {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cardValue {
+  font-family: var(--font-display), sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.cardSub {
+  font-family: var(--font-body), sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.blockTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.scale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.scaleItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note {
+  min-width: 104px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.noteTonic {
+  border-color: var(--accent);
+}
+
+.noteAr {
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.noteWest {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.step {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 22px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.stepHalf {
+  color: var(--accent);
+}
+
+.probs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.prob {
+  display: grid;
+  grid-template-columns: 72px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.probTrack {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.probBar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--dim);
+  transition: width 0.6s ease;
+}
+
+.probTop {
+  background: var(--accent);
+}
+
+.probValue {
+  color: var(--muted);
+  text-align: left;
+}

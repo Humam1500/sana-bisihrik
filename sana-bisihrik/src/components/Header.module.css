@@ -1,0 +1,43 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.name {
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  font-size: 16px;
+}
+
+.link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+}
+
+.muted {
+  color: var(--muted);
+}
