@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Reem_Kufi } from "next/font/google";
 import { TransitionProvider } from "@/components/PageTransition";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 const display = Reem_Kufi({
   subsets: ["arabic", "latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className={`${display.variable} ${body.variable}`}>
       <body>
+        <Analytics />
         <TransitionProvider>{children}</TransitionProvider>
       </body>
     </html>
